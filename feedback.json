@@ -1,0 +1,23 @@
+[
+  {
+    "id": "BR-MJK46LUQ-8MSE",
+    "category": "feedback",
+    "title": "test report",
+    "description": "this is a test report",
+    "module": "calculator",
+    "priority": "low",
+    "systemInfo": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/124.0.0.0 (Edition std-2)",
+      "platform": "Win32",
+      "language": "en-US",
+      "screenSize": "1536x864",
+      "windowSize": "1657x786",
+      "colorDepth": 24,
+      "timezone": "UTC",
+      "online": true,
+      "timestamp": "2025-12-24T14:33:44.780Z"
+    },
+    "createdAt": "2025-12-24T14:33:44.780Z",
+    "status": "pending"
+  }
+]

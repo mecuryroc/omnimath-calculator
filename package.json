@@ -1,0 +1,25 @@
+{
+    "name": "omnimath",
+    "version": "1.0.0",
+    "description": "Advanced High School Calculator & Math Tool",
+    "main": "index.html",
+    "scripts": {
+        "start": "node server.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "calculator",
+        "math",
+        "algebra",
+        "geometry",
+        "pwa"
+    ],
+    "author": "OmniMath Team",
+    "license": "ISC",
+    "dependencies": {
+        "body-parser": "^2.2.1",
+        "cors": "^2.8.5",
+        "express": "^5.2.1",
+        "serve": "^14.2.1"
+    }
+}

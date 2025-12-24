@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniMath - Advanced High School Calculator</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="OmniMath - A comprehensive scientific calculator with algebra, calculus, geometry, statistics, graphing, unit conversion, and financial tools.">
+    <meta name="keywords"
+        content="calculator, scientific calculator, algebra solver, graphing, math, calculus, geometry, statistics">
+    <meta name="author" content="OmniMath">
+    <meta name="copyright" content="© 2024-2025 OmniMath. All rights reserved.">
+    <meta name="google-site-verification" content="XumTijg6BzB5O8Tj-WcLGL7yUKb8JLHOT5689UM6bJc" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="shortcut icon" href="icon.png">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="OmniMath">
+    <link rel="apple-touch-icon" href="icon-512.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Algebra.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Calculus.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Solve.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo float-animation">
+                <div class="logo-icon">∑</div>
+                <h1>OmniMath</h1>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active float-animation" data-module="calculator" title="Scientific Calculator (Alt+1)">
+                    <span class="icon">🔢</span>
+                    <span class="label">Scientific</span>
+                </li>
+                <li class="float-animation" data-module="algebra" title="Algebra Solver (Alt+2)">
+                    <span class="icon">x²</span>
+                    <span class="label">Algebra</span>
+                </li>
+                <li class="float-animation" data-module="geometry" title="Geometry & Shapes (Alt+3)">
+                    <span class="icon">📐</span>
+                    <span class="label">Geometry</span>
+                </li>
+                <li class="float-animation" data-module="calculus" title="Calculus Operations (Alt+4)">
+                    <span class="icon">∫</span>
+                    <span class="label">Calculus</span>
+                </li>
+                <li class="float-animation" data-module="statistics" title="Statistics & Data (Alt+5)">
+                    <span class="icon">📊</span>
+                    <span class="label">Statistics</span>
+                </li>
+                <li class="float-animation" data-module="matrix" title="Matrix Operations (Alt+6)">
+                    <span class="icon">▦</span>
+                    <span class="label">Matrix</span>
+                </li>
+                <li class="float-animation" data-module="converter" title="Unit Converter (Alt+7)">
+                    <span class="icon">⚖️</span>
+                    <span class="label">Converter</span>
+                </li>
+                <li class="float-animation" data-module="finance" title="Finance Tools (Alt+8)">
+                    <span class="icon">💰</span>
+                    <span class="label">Finance</span>
+                </li>
+                <li class="float-animation" data-module="graphing" title="Graphing Plotter (Alt+9)">
+                    <span class="icon">📈</span>
+                    <span class="label">Graphing</span>
+                </li>
+                <li class="float-animation" onclick="window.BugReport.openBoard()" title="Global Feedback Community">
+                    <span class="icon">🌍</span>
+                    <span class="label">Community</span>
+                </li>
+            </ul>
+
+            <div class="settings-group">
+                <button id="theme-btn" class="icon-btn" title="Toggle Theme">🌙</button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar glass-panel">
+                <h2 id="current-module-title">Scientific Calculator</h2>
+                <div class="status-indicators">
+                    <button id="install-btn" class="icon-btn" title="Install App" style="display: none;">📥</button>
+                </div>
+            </header>
+
+            <div id="content-area">
+                <!-- Views will be injected here or toggled -->
+
+                <!-- Scientific Calculator View -->
+                <div id="calculator-view" class="module-view active">
+                    <!-- Content injected by modules/calculator.js -->
+                </div>
+
+                <!-- Algebra View -->
+                <div id="algebra-view" class="module-view">
+                    <!-- Content injected by modules/algebra.js -->
+                </div>
+
+                <!-- Geometry View -->
+                <div id="geometry-view" class="module-view">
+                    <!-- Content injected by modules/geometry.js -->
+                </div>
+
+                <!-- Calculus View -->
+                <div id="calculus-view" class="module-view">
+                    <!-- Content injected by modules/calculus.js -->
+                </div>
+
+                <!-- Statistics View -->
+                <div id="statistics-view" class="module-view">
+                    <!-- Content injected by modules/statistics.js -->
+                </div>
+
+                <!-- Matrix View -->
+                <div id="matrix-view" class="module-view">
+                    <!-- Content injected by modules/matrix.js -->
+                </div>
+
+                <!-- Converter View -->
+                <div id="converter-view" class="module-view">
+                    <!-- Content injected by modules/converter.js -->
+                </div>
+
+                <!-- Finance View -->
+                <div id="finance-view" class="module-view">
+                    <!-- Content injected by modules/finance.js -->
+                </div>
+
+                <!-- Graphing View -->
+                <div id="graphing-view" class="module-view">
+                    <!-- Content injected by modules/graphing.js -->
+                </div>
+            </div>
+
+            <!-- Copyright Footer -->
+            <footer class="app-footer">
+                <p>© 2024-2025 OmniMath. All rights reserved. | Version 2.0.0</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Main App Script -->
+    <script src="main.js" type="module"></script>
+
+    <!-- Module Scripts -->
+    <script src="modules/calculator.js" type="module"></script>
+    <script src="modules/algebra.js" type="module"></script>
+    <script src="modules/geometry.js" type="module"></script>
+    <script src="modules/calculus.js" type="module"></script>
+    <script src="modules/statistics.js" type="module"></script>
+    <script src="modules/matrix.js" type="module"></script>
+    <script src="modules/converter.js" type="module"></script>
+    <script src="modules/finance.js" type="module"></script>
+    <script src="modules/graphing.js" type="module"></script>
+    <script src="modules/bug-report.js"></script>
+
+    <!-- Service Worker Registration -->
+    <div id="update-notification" class="update-notification"
+        style="display: none; position: fixed; bottom: 20px; right: 20px; background: #10b981; color: white; padding: 12px 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 10000; align-items: center; gap: 10px;">
+        <span>🚀 New version available!</span>
+        <button id="update-btn"
+            style="background: white; color: #10b981; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">Update
+            Now</button>
+    </div>
+
+    <!-- Service Worker Registration -->
+    <script>
+        let newWorker;
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').then(registration => {
+                    console.log('Service Worker registered:', registration.scope);
+
+                    // Check for waiting worker from previous load
+                    if (registration.waiting) {
+                        newWorker = registration.waiting;
+                        showUpdateNotification();
+                    }
+
+                    registration.addEventListener('updatefound', () => {
+                        newWorker = registration.installing;
+                        newWorker.addEventListener('statechange', () => {
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                showUpdateNotification();
+                            }
+                        });
+                    });
+                }).catch(err => console.log('Service Worker registration failed:', err));
+
+                // Handle controller change (reload after update)
+                let refreshing;
+                navigator.serviceWorker.addEventListener('controllerchange', () => {
+                    if (refreshing) return;
+                    window.location.reload();
+                    refreshing = true;
+                });
+            });
+        }
+
+        function showUpdateNotification() {
+            const notification = document.getElementById('update-notification');
+            const updateBtn = document.getElementById('update-btn');
+
+            notification.style.display = 'flex';
+
+            updateBtn.addEventListener('click', () => {
+                if (newWorker) {
+                    // Hard Reset Logic
+                    if (confirm('Update and perform hard reset? This will clear cache and local history.')) {
+                        // Clear LocalStorage
+                        localStorage.clear();
+
+                        // Clear Caches
+                        caches.keys().then(names => {
+                            for (let name of names) caches.delete(name);
+                        });
+
+                        // Activate new worker
+                        newWorker.postMessage({ type: 'SKIP_WAITING' });
+                        notification.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+
+    <!-- Secret Developer Panel -->
+    <script>
+        // Secret Developer Panel - Inline Version
+        // Initialize after DOM is ready
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('%c🔐 Initializing Secret Dev Panel', 'color: #10b981; font-size: 12px');
+
+            // Define DevPanel globally
+            window.DevPanel = {
+                show: function () {
+                    console.log('%c🔧 DevPanel.show() called', 'color: #3b82f6; font-size: 12px');
+
+                    if (document.getElementById('dev-panel')) {
+                        document.getElementById('dev-panel').style.display = 'flex';
+                        return;
+                    }
+
+                    const panel = document.createElement('div');
+                    panel.id = 'dev-panel';
+                    panel.className = 'dev-panel';
+                    panel.style.cssText = 'position:fixed;top:0;right:0;width:450px;height:100vh;background:rgba(30,41,59,0.95);backdrop-filter:blur(12px);border-left:1px solid rgba(255,255,255,0.1);z-index:10000;display:flex;flex-direction:column;box-shadow:-10px 0 50px rgba(0,0,0,0.5);';
+                    panel.innerHTML = `<div style="padding:1.5rem;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:white;display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;">🔧 Developer Panel</h3><button onclick="document.getElementById('dev-panel').style.display='none'" style="background:none;border:none;color:white;font-size:24px;cursor:pointer;">✕</button></div><div style="flex:1;overflow-y:auto;padding:1.5rem;color:#f8fafc;"><div style="margin-bottom:1.5rem;background:rgba(15,23,42,0.4);padding:1rem;border-radius:12px;"><h4 style="margin:0 0 1rem 0;color:#3b82f6;">📊 Server Status</h4><div style="display:grid;gap:0.75rem;"><div style="display:flex;justify-content:space-between;padding:0.5rem;background:rgba(0,0,0,0.2);border-radius:8px;"><span style="color:#94a3b8;">Server:</span><span>Running ✅</span></div><div style="display:flex;justify-content:space-between;padding:0.5rem;background:rgba(0,0,0,0.2);border-radius:8px;"><span style="color:#94a3b8;">Port:</span><span>${window.location.port || '80'}</span></div><div style="display:flex;justify-content:space-between;padding:0.5rem;background:rgba(0,0,0,0.2);border-radius:8px;"><span style="color:#94a3b8;">Host:</span><span>${window.location.hostname}</span></div></div></div><div style="margin-bottom:1.5rem;background:rgba(15,23,42,0.4);padding:1rem;border-radius:12px;"><h4 style="margin:0 0 1rem 0;color:#3b82f6;">🌐 Access URLs</h4><input type="text" readonly value="${window.location.origin}" onclick="this.select()" style="width:100%;padding:0.5rem;background:rgba(0,0,0,0.3);border:1px solid rgba(148,163,184,0.2);color:#f8fafc;border-radius:6px;margin-bottom:0.5rem;"><input type="text" readonly value="${window.location.href}" onclick="this.select()" style="width:100%;padding:0.5rem;background:rgba(0,0,0,0.3);border:1px solid rgba(148,163,184,0.2);color:#f8fafc;border-radius:6px;"></div><div style="margin-bottom:1.5rem;background:rgba(15,23,42,0.4);padding:1rem;border-radius:12px;"><h4 style="margin:0 0 1rem 0;color:#3b82f6;">🛠️ Quick Actions</h4><button onclick="if(confirm('Clear cache?'))location.reload(true)" style="width:100%;padding:0.75rem;margin-bottom:0.5rem;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:#3b82f6;border-radius:8px;cursor:pointer;font-weight:600;">🗑️ Clear Cache</button><button onclick="localStorage.removeItem('omnimath_history');alert('History cleared!')" style="width:100%;padding:0.75rem;margin-bottom:0.5rem;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:#3b82f6;border-radius:8px;cursor:pointer;font-weight:600;">📝 Clear History</button><button onclick="location.reload()" style="width:100%;padding:0.75rem;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:#3b82f6;border-radius:8px;cursor:pointer;font-weight:600;">🔄 Reload App</button></div><div style="background:rgba(15,23,42,0.4);padding:1rem;border-radius:12px;"><h4 style="margin:0 0 1rem 0;color:#3b82f6;">✅ Panel Active</h4><p style="color:#10b981;margin:0;">Secret code 3030 detected!</p></div></div>`;
+                    document.body.appendChild(panel);
+                    console.log('%c🔧 Developer Panel Activated', 'color: #3b82f6; font-size: 16px; font-weight: bold');
+                },
+                log: function (message) {
+                    console.log('%c[DevPanel] ' + message, 'color: #3b82f6');
+                }
+            };
+
+            // Secret code detection
+            let secretCode = '';
+            document.addEventListener('click', function (e) {
+                if (e.target.classList.contains('calc-btn') && e.target.dataset.type === 'number') {
+                    secretCode += e.target.dataset.value;
+                    console.log('%c🔢 Secret code progress: ' + secretCode, 'color: #94a3b8; font-size: 10px');
+
+                    if (secretCode.length > 4) {
+                        secretCode = secretCode.slice(-4);
+                    }
+
+                    if (secretCode === '3030') {
+                        console.log('%c✅ Secret code matched!', 'color: #10b981; font-size: 14px; font-weight: bold');
+                        window.DevPanel.show();
+                        secretCode = '';
+                        setTimeout(() => {
+                            const input = document.getElementById('calc-input');
+                            const history = document.getElementById('calc-history');
+                            if (input) input.value = '0';
+                            if (history) history.textContent = '';
+                        }, 100);
+                    }
+                }
+                if (e.target.dataset.value === 'clear') {
+                    secretCode = '';
+                    console.log('%c🔄 Secret code reset', 'color: #94a3b8; font-size: 10px');
+                }
+            });
+
+            console.log('%c🔐 Secret Dev Panel Ready', 'color: #10b981; font-size: 12px');
+            console.log('%c💡 Type 3030 in calculator to activate', 'color: #94a3b8; font-size: 10px');
+        });
+    </script>
+
+</body>
+
+</html>
